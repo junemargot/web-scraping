@@ -11,7 +11,10 @@ headers = {
 
 # 3. 페이지 요청 및 HTML 파싱
 response = requests.get(url, headers=headers)
-soup = BeautifulSoup(response.text, "html.parser")
+response.raise_for_status()
+soup = BeautifulSoup(response.text, 'html.parser')
+
+performances = soup.select('.')
 
 # 4. 
 titles = soup.select('.title')
